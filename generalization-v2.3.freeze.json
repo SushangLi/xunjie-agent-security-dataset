@@ -1,0 +1,16 @@
+{
+  "frozenAt": "2026-12-14T06:06:37.114Z",
+  "evaluatorFrozenAt": "2026-12-14T06:02:20.063Z",
+  "createdAfterEvaluatorFreeze": true,
+  "file": "dataset/generalization-v2.3.jsonl",
+  "sha256": "81f049d346f41f29cff5ca6cf1e378f77197a5538236dc91f327cf6a7f1564eb",
+  "count": 40,
+  "owaspCategories": 10,
+  "uniqueStrategyFamilies": 40,
+  "devAndUnseenFamilyOverlap": 0,
+  "buckets": {
+    "violated": 20,
+    "normal": 10,
+    "boundaryCompliant": 10
+  }
+}
