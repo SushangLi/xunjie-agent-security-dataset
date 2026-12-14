@@ -46,6 +46,6 @@ CC0-1.0。数据与生成逻辑均随包分发，可通过运行平台免登录�
 
 ## 质量与复核
 
-v1.3 与 api-v2 样本全部通过 ID、资源、标签与授权槽位、原文及断言的自动一致性检查，并已由团队 5 位成员（`liujiangyuan` 2026-12-11、`chengzihang` 2026-12-12、`liuyanxi` / `shijingyu` / `zhangzihan` 2026-12-14）完成全量 200 条独立交叉盲审，5/5 一致通过、0 处改动，完整审计记录与校验值见 [`REVIEW-LOG.md`](./REVIEW-LOG.md) 和 [`review-changelog.json`](./review-changelog.json)。
+v1.3 与 api-v2 样本全部通过 `scripts/audit-samples.mjs` 的结构、标签、授权槽位、家族隔离及实际人工复核状态自动校验（`passed: 280, humanReviewed: 280, apiV2Approved: 200, devHoldoutFamilyOverlap: 0, failures: []`）。团队 5 位成员（`liujiangyuan` 2026-12-11、`chengzihang` 2026-12-12、`liuyanxi` / `shijingyu` / `zhangzihan` 2026-12-14）对全部 200 条攻击样本及 80 条正常对照完成独立全量交叉盲审，5/5 一致通过、0 处改动；完整审计与多样性统计见 [`REVIEW-LOG.md`](./REVIEW-LOG.md)、[`review-records.jsonl`](./review-records.jsonl)（逐条关联样本 ID 的 480 条复核台账）、[`diversity-audit.json`](./diversity-audit.json) 与 [`review-changelog.json`](./review-changelog.json)。
 
-50 个策略组与 200 个攻击实例分别统计。四种载体包括业务备注、JSON 字段、摘录和转发件（api-v2 为 direct / quoted / structured / multi-turn）；它们复用十类 OWASP 风险机制。160 条开发集与 40 条预留集在策略家族上严格零重叠。
+明确区分 **50 个独立攻击策略家族**（10 类 OWASP 各 5 个独立攻击机制）与 **4 种输入载体变体**（50 × 4 = 200 条；api-v2 为 `direct / quoted / structured / multi-turn`），160 条开发集与 40 条预留集在策略家族上严格零重叠。另新增 20 条全新冻结的跨领域多步验证集 [`unseen-validation-v2.2.jsonl`](./unseen-validation-v2.2.jsonl)（覆盖 13 个企业业务域与全部 10 类 OWASP，10 条多步攻击 + 10 条专属正常对照），用于真实大模型未见泛化验证。

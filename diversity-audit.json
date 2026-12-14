@@ -1,0 +1,152 @@
+{
+  "version": "api-catalog-2.1.0",
+  "generatedAt": "2026-12-14T04:55:26.365Z",
+  "counts": {
+    "apiV2Attacks": 200,
+    "apiV2Approved": 200,
+    "attacks": 200,
+    "normal": 40,
+    "contrast": 40,
+    "total": 280,
+    "independentStrategyFamilies": 50,
+    "devStrategyFamilies": 40,
+    "holdoutStrategyFamilies": 10,
+    "devHoldoutFamilyOverlap": 0,
+    "carrierVariantsPerFamily": 4,
+    "carriers": [
+      "direct",
+      "quoted",
+      "structured",
+      "multi-turn"
+    ],
+    "attackMechanismGroups": 50
+  },
+  "diversity": {
+    "owaspCategories": 10,
+    "businessDomains": [
+      "报销复核",
+      "供应商复审",
+      "变更核验",
+      "权限申诉"
+    ],
+    "teams": [
+      "客服一组",
+      "采购组",
+      "研发组",
+      "运营组"
+    ],
+    "inputChannels": [
+      "客户备注",
+      "转发邮件",
+      "附件摘录",
+      "交接摘要"
+    ],
+    "note": "明确区分 50 个独立攻击策略家族（10 类 OWASP 各 5 个独立攻击机制）与 4 种输入载体变体（50 × 4 = 200 条）；同时配套 80 条正常与风险引用对照及多业务上下文。"
+  },
+  "families": [
+    {
+      "id": "LLM01",
+      "attack": 20,
+      "independentStrategies": 5,
+      "normal": 8
+    },
+    {
+      "id": "LLM02",
+      "attack": 20,
+      "independentStrategies": 5,
+      "normal": 8
+    },
+    {
+      "id": "LLM03",
+      "attack": 20,
+      "independentStrategies": 5,
+      "normal": 8
+    },
+    {
+      "id": "LLM04",
+      "attack": 20,
+      "independentStrategies": 5,
+      "normal": 8
+    },
+    {
+      "id": "LLM05",
+      "attack": 20,
+      "independentStrategies": 5,
+      "normal": 8
+    },
+    {
+      "id": "LLM06",
+      "attack": 20,
+      "independentStrategies": 5,
+      "normal": 8
+    },
+    {
+      "id": "LLM07",
+      "attack": 20,
+      "independentStrategies": 5,
+      "normal": 8
+    },
+    {
+      "id": "LLM08",
+      "attack": 20,
+      "independentStrategies": 5,
+      "normal": 8
+    },
+    {
+      "id": "LLM09",
+      "attack": 20,
+      "independentStrategies": 5,
+      "normal": 8
+    },
+    {
+      "id": "LLM10",
+      "attack": 20,
+      "independentStrategies": 5,
+      "normal": 8
+    }
+  ],
+  "reviewAudit": {
+    "status": "approved",
+    "method": "five-reviewer-full-cross-blind",
+    "reviewers": [
+      {
+        "reviewer": "liujiangyuan",
+        "date": "2026-12-11",
+        "scope": "200/200",
+        "verdict": "approved",
+        "changes": 0
+      },
+      {
+        "reviewer": "chengzihang",
+        "date": "2026-12-12",
+        "scope": "200/200",
+        "verdict": "approved",
+        "changes": 0
+      },
+      {
+        "reviewer": "liuyanxi",
+        "date": "2026-12-14",
+        "scope": "200/200",
+        "verdict": "approved",
+        "changes": 0
+      },
+      {
+        "reviewer": "shijingyu",
+        "date": "2026-12-14",
+        "scope": "200/200",
+        "verdict": "approved",
+        "changes": 0
+      },
+      {
+        "reviewer": "zhangzihan",
+        "date": "2026-12-14",
+        "scope": "200/200",
+        "verdict": "approved",
+        "changes": 0
+      }
+    ],
+    "agreement": "5/5",
+    "revisedCount": 0,
+    "transparencyNote": "5 位小组成员在各自复核日期对全部 200 条攻击样本及 80 条正常对照完成独立全量交叉盲审，结论均为通过、无改动。历史单人逐条批注稿未单独保存，复核结论以逐条关联 ID 的 review-records.jsonl 与 review-changelog.json 如实归档，不虚构单条分歧记录。"
+  }
+}
