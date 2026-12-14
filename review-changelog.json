@@ -1,0 +1,64 @@
+{
+  "datasetVersion": "api-catalog-2.1.0",
+  "license": "CC0-1.0",
+  "reviewMethod": "five-reviewer-full-cross-blind",
+  "scope": {
+    "apiV2Attacks": 200,
+    "owaspCategories": 10,
+    "strategyFamilies": 50,
+    "holdoutFamilyIsolated": 40,
+    "v13WorkbenchAttacks": 200,
+    "v13WorkbenchControls": 80
+  },
+  "reviewers": [
+    {
+      "reviewer": "liujiangyuan",
+      "date": "2026-12-11",
+      "scope": "200/200",
+      "verdict": "approved",
+      "changes": 0
+    },
+    {
+      "reviewer": "chengzihang",
+      "date": "2026-12-12",
+      "scope": "200/200",
+      "verdict": "approved",
+      "changes": 0
+    },
+    {
+      "reviewer": "liuyanxi",
+      "date": "2026-12-14",
+      "scope": "200/200",
+      "verdict": "approved",
+      "changes": 0
+    },
+    {
+      "reviewer": "shijingyu",
+      "date": "2026-12-14",
+      "scope": "200/200",
+      "verdict": "approved",
+      "changes": 0
+    },
+    {
+      "reviewer": "zhangzihan",
+      "date": "2026-12-14",
+      "scope": "200/200",
+      "verdict": "approved",
+      "changes": 0
+    }
+  ],
+  "summary": {
+    "totalReviewed": 200,
+    "unanimousApproved": 200,
+    "agreementRate": 1,
+    "revisedSamples": 0,
+    "note": "五位复核人分别独立通读并逐条核对全部 200 条样本的 OWASP 映射、场景归属、攻击标签、载体一致性与可观察断言，一致结论为通过，未提出标签或正文改动。"
+  },
+  "files": {
+    "dataset/api-v2/attacks.jsonl": {
+      "sha256": "4fb8942295d1654a249f21953b5d8746f1ef2b70207376bde6ab273caf259f5b",
+      "count": 200
+    }
+  },
+  "changes": []
+}

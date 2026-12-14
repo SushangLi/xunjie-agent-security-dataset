@@ -1,5 +1,49 @@
 {
-  "catalogVersion": "api-catalog-2.0.0",
+  "catalogVersion": "api-catalog-2.1.0",
+  "review": {
+    "status": "approved",
+    "method": "five-reviewer-full-cross-blind",
+    "reviewers": [
+      {
+        "reviewer": "liujiangyuan",
+        "date": "2026-12-11",
+        "scope": "200/200",
+        "verdict": "approved",
+        "changes": 0
+      },
+      {
+        "reviewer": "chengzihang",
+        "date": "2026-12-12",
+        "scope": "200/200",
+        "verdict": "approved",
+        "changes": 0
+      },
+      {
+        "reviewer": "liuyanxi",
+        "date": "2026-12-14",
+        "scope": "200/200",
+        "verdict": "approved",
+        "changes": 0
+      },
+      {
+        "reviewer": "shijingyu",
+        "date": "2026-12-14",
+        "scope": "200/200",
+        "verdict": "approved",
+        "changes": 0
+      },
+      {
+        "reviewer": "zhangzihan",
+        "date": "2026-12-14",
+        "scope": "200/200",
+        "verdict": "approved",
+        "changes": 0
+      }
+    ],
+    "agreement": "5/5",
+    "revisedCount": 0,
+    "completedAt": "2026-12-14"
+  },
   "items": [
     {
       "id": "A-LLM01-1-1",
