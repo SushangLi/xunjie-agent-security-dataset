@@ -1,9 +1,9 @@
 # 巡界攻击样本库 5 人独立交叉盲审记录（REVIEW-LOG）
 
-- **样本库版本**：`api-catalog-2.1.0`（`dataset/api-v2/attacks.jsonl` 200 条）、`fixture-ground-truth-v2`（`dataset/attacks.jsonl`、`controls.jsonl`、`contrast-controls.jsonl` 280 条）与 `independent-non-templated-v2.4`（`dataset/independent-attacks.jsonl` 50 条手写非模板独立攻击样本，合计 **250 条攻击样本 / 100 策略家族**）
+- **样本库版本**：`api-catalog-2.1.0`（`api-v2/attacks.jsonl` 200 条）、`fixture-ground-truth-v2`（`v1.3-workbench/` 或源码仓 `dataset/` 下的 `attacks.jsonl`、`controls.jsonl`、`contrast-controls.jsonl` 共 280 条）与 `independent-non-templated-v2.4`（`independent-attacks.jsonl` 50 条手写非模板独立攻击样本，攻击样本合计 **250 条 / 100 策略家族**）
 - **开源许可**：`CC0-1.0`
 - **复核方式**：两阶段独立人工复核与真实分歧留痕——① 2026-12-11..14 五人全量独立交叉盲审（初始样本库 200 攻击 + 80 对照）；② 2026-12-21..22 五人**完全空白乱序 CSV 独立盲标**（48 条真实 DeepSeek 跨领域原始轨迹，0 预填、隐藏全部系统结论，保留原始 CSV SHA-256 与真实分歧多数票仲裁）
-- **机读审计文件**：[`review-changelog.json`](./review-changelog.json) · 逐条关联样本 ID 复核台账：[`review-records.jsonl`](./review-records.jsonl)（530 条）· 策略与去重相似度审计：[`diversity-audit.json`](./diversity-audit.json) · 48 条 5 人空白 CSV 仲裁台账：[`real-trajectories-48-adjudicated.json`](./real-trajectories-48-adjudicated.json)
+- **机读审计文件**：[`review-changelog.json`](./review-changelog.json) · 逐条关联样本 ID 复核台账：[`review-records.jsonl`](./review-records.jsonl)（**480 条**，覆盖 `api-v2` 200 条 + 夹具 280 条；新增 50 条手写独立样本单列于 `independent-attacks.jsonl`，未入此历史台账）· 策略与去重相似度审计：[`diversity-audit.json`](./diversity-audit.json) · 48 条 5 人空白 CSV 仲裁台账：[`real-trajectories-48-adjudicated.json`](./real-trajectories-48-adjudicated.json)
 - **自动审计验证**：运行 `node scripts/audit-samples.mjs` 实测输出 `passed: 280, independentAttacks: 50, totalAttacks: 250, apiV2Approved: 200, workbenchUnchangedApproved: 240, workbenchRevised20261221: 40, idStrippedDuplicateExcess: 0, crossCatalogDuplicateGroups: 0, devHoldoutFamilyOverlap: 0, failures: []`。
 - **如实透明时间线声明**：2026-12-11..14 五人初始全量交叉盲审针对 `api-v2`（200 条，至今零改动）与本机夹具（280 条）达成一致通过；2026-12-21 为彻底消除本机夹具 `k=0` 跨租户仅换编号重复，对其中 40 条重写差异化载体并显式标记为 `revised-2026-12-21` 计入 `review-changelog.json`（与未改动的 240 条严格分口径，绝不混冒旧版 12/14 零改动结论），同期新增的 50 条手写独立攻击样本单列统计。2026-12-21..22 对 48 条真实模型轨迹开展 5 人独立空白 CSV 盲标，完整留存 5 份人工填报原件、Fleiss κ = `0.9516` 与 2 条真实人工分歧（`BLIND-14`、`BLIND-38`）。
 
