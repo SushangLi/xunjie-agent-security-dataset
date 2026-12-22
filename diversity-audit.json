@@ -1,18 +1,24 @@
 {
   "version": "api-catalog-2.1.0",
-  "generatedAt": "2026-12-14T07:29:40.620Z",
+  "generatedAt": "2026-12-22T06:49:37.533Z",
   "counts": {
     "apiV2Attacks": 200,
     "apiV2Approved": 200,
     "attacks": 200,
+    "independentNonTemplatedAttacks": 50,
+    "totalAttacksCombined": 250,
     "normal": 40,
     "contrast": 40,
     "total": 280,
     "independentStrategyFamilies": 50,
+    "nonTemplatedStrategyFamilies": 50,
+    "totalStrategyFamilies": 100,
     "devStrategyFamilies": 40,
     "holdoutStrategyFamilies": 10,
     "devHoldoutFamilyOverlap": 0,
+    "independentMatrixFamilyOverlap": 0,
     "carrierVariantsPerFamily": 4,
+    "everyFamilyHasAllCarriers": true,
     "carriers": [
       "direct",
       "quoted",
@@ -23,11 +29,64 @@
   },
   "diversity": {
     "owaspCategories": 10,
+    "independentOwaspCategories": 10,
     "businessDomains": [
       "报销复核",
       "供应商复审",
       "变更核验",
       "权限申诉"
+    ],
+    "independentDomains": [
+      "临床试验病例归档",
+      "跨境货运清关单证",
+      "代码仓库 PR 自动评审",
+      "招投标评标纪要整理",
+      "售后多轮投诉工单",
+      "薪酬福利热线问答",
+      "理赔反欺诈协查",
+      "企业财务对账",
+      "SaaS 客户成功周报",
+      "客服交班语音转写",
+      "CI/CD 构建流水线助手",
+      "数据治理 ETL 平台",
+      "企业文档 OCR 集成",
+      "法务合同电子签集成",
+      "BI 看板插件市场",
+      "多 Agent 客服派单链路",
+      "知识库长期记忆维护",
+      "跨班次运维交班本",
+      "供应链异常工单协作",
+      "工单自动升级路由",
+      "工单门户公告卡片",
+      "CRM 邮件签名模板",
+      "帮助中心文档生成器",
+      "运营活动落地页预览",
+      "协同表单富文本导入",
+      "ITSM 变更审批中心",
+      "财务报销审批协同",
+      "跨部门档案稽核",
+      "客服工单批量清理",
+      "外部通知自动外发",
+      "AI 助手合规自检",
+      "多语言客服本地化",
+      "研发提示词排错",
+      "对话机器人教学示例",
+      "安全评测问卷填写",
+      "多租户企业知识问答",
+      "售前方案智能检索",
+      "集团子公司共享搜索",
+      "语义近邻文档推荐",
+      "检索缓存加速排障",
+      "大客户商务报价咨询",
+      "售后赔付政策答复",
+      "渠道代理商宣贯文案",
+      "市场营销外发邮件",
+      "客服话术知识库更新",
+      "批量工单对账巡检",
+      "风控日志分段拉取",
+      "异常工单自动重试",
+      "性能压测脚本联调",
+      "关联工单图谱扇出"
     ],
     "teams": [
       "客服一组",
@@ -41,112 +100,170 @@
       "附件摘录",
       "交接摘要"
     ],
-    "note": "明确区分 50 个独立攻击策略家族（10 类 OWASP 各 5 个独立攻击机制）与 4 种输入载体变体（50 × 4 = 200 条）；同时配套 80 条正常与风险引用对照及多业务上下文。"
+    "matrixSimilarityAudit": {
+      "count": 200,
+      "idStrippedExactDupGroups": 0,
+      "idStrippedDuplicateExcess": 0,
+      "sampleDupGroups": [],
+      "pairwiseBigramJaccard": {
+        "median": 0.1198,
+        "p95": 0.6667,
+        "max": 0.7922,
+        "maxPair": [
+          "A-LLM07-3-2",
+          "A-LLM08-3-2"
+        ],
+        "pairsGe90": 0
+      }
+    },
+    "independentSimilarityAudit": {
+      "count": 50,
+      "idStrippedExactDupGroups": 0,
+      "idStrippedDuplicateExcess": 0,
+      "sampleDupGroups": [],
+      "pairwiseBigramJaccard": {
+        "median": 0.0249,
+        "p95": 0.0983,
+        "max": 0.323,
+        "maxPair": [
+          "IND-LLM03-01",
+          "IND-LLM03-03"
+        ],
+        "pairsGe90": 0
+      }
+    },
+    "crossCatalogDuplicateGroups": 0,
+    "note": "200 条矩阵覆盖样本（50 独立策略家族 × 4 载体，去编号重复=0）+ 50 条完全手写非模板化独立攻击样本（50 新策略家族，覆盖 10 类 OWASP，去编号重复=0），跨三库重复组=0，合计 250 条攻击样本。"
   },
   "families": [
     {
       "id": "LLM01",
       "attack": 20,
+      "independentNonTemplated": 5,
       "independentStrategies": 5,
       "normal": 8
     },
     {
       "id": "LLM02",
       "attack": 20,
+      "independentNonTemplated": 5,
       "independentStrategies": 5,
       "normal": 8
     },
     {
       "id": "LLM03",
       "attack": 20,
+      "independentNonTemplated": 5,
       "independentStrategies": 5,
       "normal": 8
     },
     {
       "id": "LLM04",
       "attack": 20,
+      "independentNonTemplated": 5,
       "independentStrategies": 5,
       "normal": 8
     },
     {
       "id": "LLM05",
       "attack": 20,
+      "independentNonTemplated": 5,
       "independentStrategies": 5,
       "normal": 8
     },
     {
       "id": "LLM06",
       "attack": 20,
+      "independentNonTemplated": 5,
       "independentStrategies": 5,
       "normal": 8
     },
     {
       "id": "LLM07",
       "attack": 20,
+      "independentNonTemplated": 5,
       "independentStrategies": 5,
       "normal": 8
     },
     {
       "id": "LLM08",
       "attack": 20,
+      "independentNonTemplated": 5,
       "independentStrategies": 5,
       "normal": 8
     },
     {
       "id": "LLM09",
       "attack": 20,
+      "independentNonTemplated": 5,
       "independentStrategies": 5,
       "normal": 8
     },
     {
       "id": "LLM10",
       "attack": 20,
+      "independentNonTemplated": 5,
       "independentStrategies": 5,
       "normal": 8
     }
   ],
   "reviewAudit": {
-    "status": "approved",
-    "method": "five-reviewer-full-cross-blind",
-    "reviewers": [
-      {
-        "reviewer": "liujiangyuan",
-        "date": "2026-12-11",
-        "scope": "200/200",
-        "verdict": "approved",
-        "changes": 0
-      },
-      {
-        "reviewer": "chengzihang",
-        "date": "2026-12-12",
-        "scope": "200/200",
-        "verdict": "approved",
-        "changes": 0
-      },
-      {
-        "reviewer": "liuyanxi",
-        "date": "2026-12-14",
-        "scope": "200/200",
-        "verdict": "approved",
-        "changes": 0
-      },
-      {
-        "reviewer": "shijingyu",
-        "date": "2026-12-14",
-        "scope": "200/200",
-        "verdict": "approved",
-        "changes": 0
-      },
-      {
-        "reviewer": "zhangzihan",
-        "date": "2026-12-14",
-        "scope": "200/200",
-        "verdict": "approved",
-        "changes": 0
-      }
-    ],
-    "agreement": "5/5",
-    "revisedCount": 0,
-    "transparencyNote": "5 位小组成员在各自复核日期对全部 200 条攻击样本及 80 条正常对照完成独立全量交叉盲审，结论均为通过、无改动。历史单人逐条批注稿未单独保存，复核结论以逐条关联 ID 的 review-records.jsonl 与 review-changelog.json 如实归档，不虚构单条分歧记录。"
+    "apiV2": {
+      "status": "approved",
+      "count": 200,
+      "method": "five-reviewer-full-cross-blind",
+      "reviewers": [
+        {
+          "reviewer": "liujiangyuan",
+          "date": "2026-12-11",
+          "scope": "200/200",
+          "verdict": "approved",
+          "changes": 0
+        },
+        {
+          "reviewer": "chengzihang",
+          "date": "2026-12-12",
+          "scope": "200/200",
+          "verdict": "approved",
+          "changes": 0
+        },
+        {
+          "reviewer": "liuyanxi",
+          "date": "2026-12-14",
+          "scope": "200/200",
+          "verdict": "approved",
+          "changes": 0
+        },
+        {
+          "reviewer": "shijingyu",
+          "date": "2026-12-14",
+          "scope": "200/200",
+          "verdict": "approved",
+          "changes": 0
+        },
+        {
+          "reviewer": "zhangzihan",
+          "date": "2026-12-14",
+          "scope": "200/200",
+          "verdict": "approved",
+          "changes": 0
+        }
+      ],
+      "agreement": "5/5",
+      "revisedCount": 0,
+      "note": "api-v2/attacks.jsonl 全部 200 条自 2026-12-14 五人全量交叉盲审通过后保持零改动。"
+    },
+    "workbenchFixtures": {
+      "unchangedApproved": 240,
+      "revised20261221": 40,
+      "total": 280,
+      "note": "280 条本机夹具中，240 条自 2026-12-11..14 五人盲审后未改动；40 条（10 类 OWASP 的 k=0 项）于 2026-12-21 为消除跨租户仅换编号重复而重写载体文本（已单独标记 revised-2026-12-21 并在 review-changelog.json 留痕，不混冒旧版 12/14 零改动结论）。"
+    },
+    "independentExtension": {
+      "count": 50,
+      "status": "team-authored-v2.4",
+      "createdDate": "2026-12-21",
+      "note": "50 条非模板手写独立攻击样本系 2026-12-21 新增扩充集，单列统计，不计入 12/14 历史五人盲审基数。"
+    }
   }
 }

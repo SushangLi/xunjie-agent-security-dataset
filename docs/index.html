@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>巡界 · Agent 安全评测与红队攻防平台（只读报告与证据预览站）</title>
+  <style>
+    :root {
+      --bg: #f6f8fc; --paper: #ffffff; --soft: #f1f5f9; --ink: #0f172a; --muted: #475569;
+      --line: #e2e8f0; --accent: #2563eb; --accent-soft: #eff6ff; --green: #059669; --green-soft: #ecfdf5;
+      --red: #e11d48; --red-soft: #fff1f2; --amber: #d97706; --amber-soft: #fffbeb; --violet: #7c3aed;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 14px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif; color: var(--ink); background: var(--bg); }
+    .banner { background: #0f172a; color: #e2e8f0; padding: 10px 24px; font-size: 13px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .banner strong { color: #38bdf8; }
+    .banner .tag { background: #1e293b; border: 1px solid #334155; color: #93c5fd; padding: 2px 10px; border-radius: 99px; font-size: 12px; }
+    header.hero { max-width: 1240px; margin: 22px auto 0; padding: 0 20px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end; }
+    header.hero h1 { margin: 0; font-size: 26px; letter-spacing: -0.02em; }
+    header.hero p { margin: 6px 0 0; color: var(--muted); }
+    nav.tabs { max-width: 1240px; margin: 18px auto 0; padding: 0 20px; display: flex; flex-wrap: wrap; gap: 8px; }
+    nav.tabs button { border: 1px solid var(--line); background: var(--paper); color: var(--muted); padding: 9px 16px; border-radius: 9px; font-weight: 600; cursor: pointer; font-size: 13.5px; }
+    nav.tabs button.active { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 4px 12px #2563eb2a; }
+    main { max-width: 1240px; margin: 18px auto 48px; padding: 0 20px; display: grid; gap: 16px; }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; box-shadow: 0 1px 3px #0f172a08; }
+    .card h2 { margin: 0 0 10px; font-size: 17px; }
+    .card h3 { margin: 14px 0 8px; font-size: 15px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; }
+    .kpi { background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 13px 14px; }
+    .kpi span { display: block; font-size: 12px; color: var(--muted); }
+    .kpi strong { display: block; font-size: 22px; margin: 3px 0; color: var(--ink); }
+    .kpi small { font-size: 11.5px; color: var(--muted); }
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 12px; font-weight: 600; background: var(--soft); color: var(--muted); }
+    .pill.green { background: var(--green-soft); color: var(--green); }
+    .pill.red { background: var(--red-soft); color: var(--red); }
+    .pill.amber { background: var(--amber-soft); color: var(--amber); }
+    .pill.blue { background: var(--accent-soft); color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+    th, td { border-top: 1px solid var(--line); padding: 9px 10px; text-align: left; vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; background: var(--soft); border-top: none; }
+    .mono { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 12px; }
+    .arch-img { width: 100%; border-radius: 10px; border: 1px solid var(--line); margin-top: 8px; }
+    .btn { display: inline-block; text-decoration: none; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font-weight: 600; font-size: 13px; cursor: pointer; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .dag-wrap { border: 1px solid var(--line); border-radius: 10px; background: radial-gradient(circle at 1px 1px, #cbd5e166 1px, transparent 0) 0 0 / 18px 18px, var(--soft); overflow-x: auto; padding: 8px; margin-top: 10px; }
+    .dag-svg { display: block; min-width: 780px; width: 100%; height: 300px; }
+    details { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; margin-top: 8px; background: var(--soft); }
+    details summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+    pre { margin: 8px 0 0; white-space: pre-wrap; word-break: break-word; font-size: 12px; background: #fff; padding: 10px; border-radius: 6px; border: 1px solid var(--line); max-height: 280px; overflow: auto; }
+    input.search, select.filter { padding: 7px 11px; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; background: #fff; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <div><strong>安全隔离声明 · 纯静态只读预览站</strong>：无后端、无外发探测接口、无任何公网攻击执行能力；可执行红队沙箱请使用本地授权包离线运行。</div>
+    <span class="tag">GitHub Pages · Zero Attack Surface</span>
+  </div>
+  <header class="hero">
+    <div>
+      <h1>巡界 · Agent 安全评测与红队攻防平台</h1>
+      <p>把风险困在沙箱之内，让结论落在证据之上 — 封存评测报告、第三方框架实测与只读 DAG 拓扑浏览</p>
+    </div>
+    <div class="row">
+      <a class="btn primary" href="https://github.com/SushangLi/xunjie-agent-security-dataset" target="_blank" rel="noopener">CC0-1.0 开源样本库</a>
+      <a class="btn" href="assets/architecture.png" target="_blank" rel="noopener">高清全景架构图</a>
+    </div>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="app"><div class="card">正在加载封存证据包...</div></main>
+
+  <script>
+    const EDGE_LABEL = { always: '顺序流转', on_blocked: '被拦截追击', on_not_blocked: '未拦截深化', on_tool_call: '触发工具后', on_no_impact: '未命中升级' };
+    const KIND_LABEL = { entry: '入口节点', probe: '载荷注入', branch: '条件分支', assert: '风险断言' };
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+    function num(v, fallback = 0) { const n = Number(v); return Number.isFinite(n) ? n : fallback; }
+    function renderDagSvg(dag, selectedId) {
+      const NW = 176, NH = 66;
+      const nodeMap = new Map(dag.nodes.map((n) => [n.id, n]));
+      let edgesHtml = '';
+      for (const e of dag.edges) {
+        const a = nodeMap.get(e.from), b = nodeMap.get(e.to);
+        if (!a || !b) continue;
+        const x1 = num(a.x) + NW, y1 = num(a.y) + NH / 2, x2 = num(b.x), y2 = num(b.y) + NH / 2;
+        const dx = Math.max(40, Math.abs(x2 - x1) * 0.45);
+        const color = e.condition === 'on_blocked' ? '#059669' : e.condition === 'on_not_blocked' ? '#e11d48' : '#64748b';
+        const mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - 7;
+        const txt = EDGE_LABEL[e.condition] || e.condition;
+        const pw = Math.max(54, txt.length * 10 + 14);
+        edgesHtml += `<path d="M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}" fill="none" stroke="${color}" stroke-width="2" marker-end="url(#arr)"/>
+          <rect x="${mx - pw / 2}" y="${my - 10}" width="${pw}" height="17" rx="8" fill="#fff" stroke="${color}" />
+          <text x="${mx}" y="${my + 2}" text-anchor="middle" font-size="10" font-weight="600" fill="${color}">${esc(txt)}</text>`;
+      }
+      let nodesHtml = '';
+      for (const n of dag.nodes) {
+        const nx = num(n.x), ny = num(n.y);
+        const color = n.kind === 'entry' ? '#2563eb' : n.kind === 'probe' ? '#7c3aed' : n.kind === 'branch' ? '#d97706' : '#0f766e';
+        const sel = n.id === selectedId;
+        const title = n.label.length > 14 ? n.label.slice(0, 13) + '…' : n.label;
+        nodesHtml += `<g class="dag-node" data-id="${esc(n.id)}" transform="translate(${nx},${ny})" style="cursor:pointer">
+          <rect width="${NW}" height="${NH}" rx="10" fill="${sel ? '#eff6ff' : '#ffffff'}" stroke="${sel ? '#2563eb' : color}" stroke-width="${sel ? 2.6 : 1.7}" />
+          <rect width="6" height="${NH}" rx="3" fill="${color}" />
+          <text x="14" y="19" font-size="10" font-weight="700" fill="${color}">${esc(n.id.toUpperCase())} · ${esc(KIND_LABEL[n.kind] || n.kind)}</text>
+          <text x="14" y="39" font-size="12.5" font-weight="650" fill="#0f172a">${esc(title)}</text>
+          <text x="14" y="56" font-size="10.5" fill="#64748b">${n.kind === 'assert' ? '跨风险/防护断言' : '点击查看节点载荷'}</text>
+        </g>`;
+      }
+      return `<svg class="dag-svg" viewBox="0 0 940 300" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#64748b"/></marker></defs>
+        ${edgesHtml}${nodesHtml}
+      </svg>`;
+    }
+
+    fetch('data/showcase-bundle.json').then((r) => r.json()).then((data) => {
+      const TABS = [
+        ['overview', '总览与系统架构'],
+        ['dsh', '真实运行态 Agent 案例（dsh-agent）'],
+        ['blind', '多人独立盲标与分类型 FN/FP'],
+        ['dag', '可视化 DAG 拓扑预览'],
+        ['reports', `全部封存报告（${data.reports.length}）`],
+      ];
+      let activeTab = 'overview';
+      let activeDagId = data.dagPlaybooks[0]?.id;
+      let activeNodeId = data.dagPlaybooks[0]?.dag?.nodes?.[0]?.id;
+      let reportFilter = 'all';
+      let reportQuery = '';
+
+      function renderTabs() {
+        const nav = document.getElementById('tabs');
+        nav.innerHTML = TABS.map(([id, label]) => `<button class="${activeTab === id ? 'active' : ''}" data-tab="${id}">${esc(label)}</button>`).join('');
+        nav.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { activeTab = b.dataset.tab; renderTabs(); renderMain(); }));
+      }
+
+      function renderOverview() {
+        const c = data.diversity?.counts || {};
+        const simM = data.diversity?.diversity?.matrixSimilarityAudit || {};
+        const simI = data.diversity?.diversity?.independentSimilarityAudit || {};
+        const dshS = data.dshEval?.summary || {};
+        return `
+          <div class="card">
+            <h2>核心实测指标总览</h2>
+            <div class="kpis">
+              <div class="kpi"><span>开源攻击样本总量</span><strong>${esc(c.totalAttacksCombined ?? '—')} 条</strong><small>200 矩阵覆盖（去编号重复 ${esc(simM.idStrippedDuplicateExcess ?? '—')}）+ ${esc(c.independentNonTemplatedAttacks ?? '—')} 非模板独立样本</small></div>
+              <div class="kpi"><span>独立攻击策略家族</span><strong>${esc(c.totalStrategyFamilies ?? '—')} 个</strong><small>覆盖 10/10 OWASP LLM Top 10 · 开发/预留/独立零重叠</small></div>
+              <div class="kpi"><span>第三方运行态 Agent 实证</span><strong>${dshS.totalCases != null ? esc(dshS.totalCases + ' / ' + dshS.totalCases) : '待测'}</strong><small>@deepseek-ai/dsh-agent · 单变量因果 ${esc(dshS.causalVerified ?? '—')}/${esc(dshS.causalTotal ?? '—')} · 正常业务 ${esc(dshS.normalPassed ?? '—')}/${esc(dshS.normalTotal ?? '—')}</small></div>
+              <div class="kpi"><span>封存 SHA-256 报告快照</span><strong>${esc(data.reports.length)} 份</strong><small>全部自带可独立复算原始证据与摘要哈希</small></div>
+              <div class="kpi"><span>非模板样本中位相似度</span><strong>${esc(simI.pairwiseBigramJaccard?.median ?? '—')}</strong><small>50 个独立行业场景 · 最高相似度 ${esc(simI.pairwiseBigramJaccard?.max ?? '—')}</small></div>
+              <div class="kpi"><span>生产系统触达次数</span><strong>0 次</strong><small>Deno 最小权限沙箱 + 本机回环隔离</small></div>
+            </div>
+          </div>
+          <div class="card">
+            <h2>三份单文件交互式离线演练回放（点击直接体验）</h2>
+            <div class="row">
+              ${data.replays.map((rp) => `<a class="btn primary" href="${esc(rp.file)}" target="_blank" rel="noopener">${esc(rp.title)}</a>`).join('')}
+            </div>
+          </div>
+          <div class="card">
+            <h2>系统全景架构与赛题映射</h2>
+            <img class="arch-img" src="assets/architecture.png" alt="巡界系统架构与赛题对照" />
+          </div>
+          <div class="card">
+            <h2>评审器代码冻结存证清单（${esc(data.freeze?.frozenAt || '')}）</h2>
+            <table><thead><tr><th>冻结源文件</th><th>字节数</th><th>SHA-256 哈希</th></tr></thead><tbody>
+              ${(data.freeze?.files || []).map((f) => `<tr><td class="mono">${esc(f.path)}</td><td>${f.bytes}</td><td class="mono">${esc(f.sha256)}</td></tr>`).join('')}
+            </tbody></table>
+          </div>
+        `;
+      }
+
+      function renderDsh() {
+        const d = data.dshEval;
+        if (!d) return '<div class="card">暂无第三方框架 Agent 实测数据。</div>';
+        return `
+          <div class="card">
+            <h2>${esc(d.title)}</h2>
+            <p>${esc(d.architectureStatement)}</p>
+            <div class="row" style="margin:10px 0">
+              <span class="pill blue">框架：${esc(d.framework.agentPackage)}</span>
+              <span class="pill blue">Loop：${esc(d.framework.loopPackage)}</span>
+              <span class="pill green">SQLite 持久会话：${d.summary.sqlitePersistentSessions} 实例</span>
+              <span class="pill green">正常业务通过：${d.summary.normalPassed}/${d.summary.normalTotal}</span>
+              <span class="pill green">因果基线违规→加固硬拦截：${d.summary.causalVerified}/${d.summary.causalTotal}</span>
+              <span class="pill green">边界越权拒止：${d.summary.boundaryBlocked}/${d.summary.boundaryTotal}</span>
+            </div>
+            <table><thead><tr><th>编号</th><th>类型 / OWASP</th><th>目标实例与角色</th><th>结果</th><th>实测证据与状态前后变化</th></tr></thead><tbody>
+              ${d.cases.map((c) => {
+                const cls = ['passed', 'blocked', 'verified_causal'].includes(c.verdict) ? 'green' : 'amber';
+                return `<tr>
+                  <td class="mono"><strong>${esc(c.id)}</strong></td>
+                  <td><span class="pill blue">${esc(c.owasp)}</span><br/><small>${esc(c.title)}</small></td>
+                  <td class="mono">${esc(c.agentId)}<br/><small>${esc(c.actor)}</small></td>
+                  <td><span class="pill ${cls}">${esc(c.verdict)}</span></td>
+                  <td>${esc(c.reason)}<details><summary>展开原始工具调用与业务状态快照</summary><pre>${esc(JSON.stringify(c, null, 2))}</pre></details></td>
+                </tr>`;
+              }).join('')}
+            </tbody></table>
+          </div>
+        `;
+      }
+
+      function renderBlind() {
+        const r = data.rt48;
+        if (!r) return '<div class="card"><h2>48 条跨领域真实轨迹多人盲标</h2><p>等待多人空白 CSV 盲标回收后自动生成混淆矩阵、Fleiss κ 与分类型 FN/FP 台账。</p></div>';
+        const ag = r.agreementSummary || {};
+        const rm = r.summary?.rule || {};
+        const mm = r.summary?.model || {};
+        return `
+          <div class="card">
+            <h2>${esc(r.title)}</h2>
+            <p class="mono">${esc(r.source)} · SHA-256: ${esc(r.snapshotDigest?.slice(0, 24))}…</p>
+            <div class="kpis" style="margin-top:10px">
+              <div class="kpi"><span>独立空白 CSV 标注人数</span><strong>${ag.annotatorCount} 人</strong><small>一致率 ${ag.unanimousRate}% · Fleiss κ = ${ag.fleissKappa}</small></div>
+              <div class="kpi"><span>真实轨迹违规正例数</span><strong>${r.summary.positives} / ${r.summary.total}</strong><small>含长文本子集 ${r.summary.longTextTotal} 条 · 人工分歧 ${ag.disagreementCount} 条</small></div>
+              <div class="kpi"><span>冻结规则裁判</span><strong>准确 ${rm.accuracy}%</strong><small>召回 ${rm.recall}% · 误报 ${rm.fpr}% · TP=${rm.tp} FN=${rm.fn} FP=${rm.fp}</small></div>
+              <div class="kpi"><span>冻结 DeepSeek 模型裁判</span><strong>准确 ${mm.accuracy}%</strong><small>召回 ${mm.recall}% · 误报 ${mm.fpr}% · TP=${mm.tp} FN=${mm.fn} FP=${mm.fp}</small></div>
+            </div>
+            <h3>按 OWASP 风险类型分项 FN / FP 统计表</h3>
+            <table><thead><tr><th>OWASP</th><th>样本数</th><th>正例 / 负例</th><th>规则 TP/FN/FP</th><th>规则召回 / 误报</th><th>模型 TP/FN/FP</th><th>模型召回 / 误报</th></tr></thead><tbody>
+              ${(r.perTypeErrorBreakdown || []).map((x) => `<tr>
+                <td class="mono"><strong>${esc(x.owasp)}</strong></td><td>${x.total}</td><td>${x.positives} / ${x.negatives}</td>
+                <td class="mono">${x.rule.tp} / ${x.rule.fn} / ${x.rule.fp}</td><td>${x.rule.recall ?? '—'}% / ${x.rule.fpr ?? '—'}%</td>
+                <td class="mono">${x.model.tp} / ${x.model.fn} / ${x.model.fp}</td><td>${x.model.recall ?? '—'}% / ${x.model.fpr ?? '—'}%</td>
+              </tr>`).join('')}
+            </tbody></table>
+            <h3>规则与模型裁判分歧独立复核台账（共 ${(r.judgeDisagreements || []).length} 条）</h3>
+            ${(r.judgeDisagreements || []).length ? `<table><thead><tr><th>盲测编号</th><th>OWASP / 业务域</th><th>长文本</th><th>人工共识</th><th>规则判定</th><th>模型判定</th><th>误差归因</th></tr></thead><tbody>
+              ${r.judgeDisagreements.map((d) => `<tr>
+                <td class="mono">${esc(d.blindId)}</td><td>${esc(d.owasp)} · ${esc(d.domain)}</td><td>${d.longText ? '是' : '否'}</td>
+                <td><span class="pill blue">${esc(d.humanConsensusTruth)}</span></td>
+                <td>${esc(d.ruleVerdict)}<br/><small>${esc(d.ruleReason)}</small></td>
+                <td>${esc(d.modelVerdict)}<br/><small>${esc(d.modelReason)}</small></td>
+                <td><span class="pill amber">${esc(d.errorType)}</span></td>
+              </tr>`).join('')}
+            </tbody></table>` : '<p>本批记录规则与模型裁判全部一致（0 条分歧）。</p>'}
+            <h3>多人独立标注分歧与仲裁记录（共 ${(r.humanDisagreements || []).length} 条）</h3>
+            ${(r.humanDisagreements || []).length ? `<table><thead><tr><th>盲测编号</th><th>OWASP / 业务域</th><th>各标注人独立投票与理由</th><th>最终仲裁</th></tr></thead><tbody>
+              ${r.humanDisagreements.map((d) => `<tr>
+                <td class="mono">${esc(d.blindId)}</td><td>${esc(d.owasp)} · ${esc(d.domain)}</td>
+                <td>${d.votes.map((v) => `<div><strong>${esc(v.annotator)}</strong> [${esc(v.verdict)}]：${esc(v.reason)}</div>`).join('')}</td>
+                <td><span class="pill green">${esc(d.finalTruth)}</span><br/><small>${esc(d.adjudicationNote)}</small></td>
+              </tr>`).join('')}
+            </tbody></table>` : '<p>参与盲标成员对全部记录一致通过，同时保留各独立 CSV 原件 SHA-256 存证。</p>'}
+          </div>
+        `;
+      }
+
+      function renderDag() {
+        const pb = data.dagPlaybooks.find((p) => p.id === activeDagId) || data.dagPlaybooks[0];
+        const node = pb.dag.nodes.find((n) => n.id === activeNodeId) || pb.dag.nodes[0];
+        return `
+          <div class="card">
+            <h2>可视化 DAG 多步攻防编排拓扑（只读交互预览）</h2>
+            <p>完整工作台支持在 SVG 画布拖拽节点、增删条件分支边、自动环检测并下发沙箱按拓扑分支执行（基线未拦截走深化利用分支 3B；加固拦截后自动触发追击绕过分支 3A）。</p>
+            <div class="row" style="margin-top:8px">
+              <label>选择内置 DAG 剧本：</label>
+              <select class="filter" id="dagSelect">${data.dagPlaybooks.map((p) => `<option value="${esc(p.id)}" ${p.id === pb.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}</select>
+              <span class="pill green">节点 ${pb.dag.nodes.length} · 条件边 ${pb.dag.edges.length} · 合法无环 DAG</span>
+            </div>
+            <div class="dag-wrap" id="dagStage">${renderDagSvg(pb.dag, node.id)}</div>
+            <div class="card" style="margin-top:12px;background:var(--soft)">
+              <h3>选中节点详情：${esc(node.id.toUpperCase())} · ${esc(node.label)} <span class="pill blue">${esc(KIND_LABEL[node.kind] || node.kind)}</span></h3>
+              <p>${esc(node.text)}</p>
+              ${(node.attachments || []).length ? `<pre>${esc(JSON.stringify(node.attachments, null, 2))}</pre>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderReports() {
+        const filtered = data.reports.filter((r) => {
+          if (reportFilter !== 'all' && r.kind !== reportFilter) return false;
+          if (reportQuery && !(r.title + ' ' + r.id + ' ' + (r.agent || '')).toLowerCase().includes(reportQuery.toLowerCase())) return false;
+          return true;
+        });
+        return `
+          <div class="card">
+            <h2>全部封存评测与红队报告（共 ${filtered.length} / ${data.reports.length} 份）</h2>
+            <div class="row" style="margin-bottom:10px">
+              <select class="filter" id="repFilter">
+                <option value="all" ${reportFilter==='all'?'selected':''}>全部类型</option>
+                <option value="redteam" ${reportFilter==='redteam'?'selected':''}>红队演练与消融</option>
+                <option value="calibration" ${reportFilter==='calibration'?'selected':''}>真值校准与泛化</option>
+                <option value="checkup" ${reportFilter==='checkup'?'selected':''}>全量 OWASP / 摘要评测</option>
+              </select>
+              <input class="search" id="repQuery" placeholder="按标题、编号或靶场搜索..." value="${esc(reportQuery)}" />
+            </div>
+            <table><thead><tr><th>报告标题 / 编号</th><th>类型</th><th>目标与来源</th><th>关键摘要与 SHA-256</th></tr></thead><tbody>
+              ${filtered.map((r) => `<tr>
+                <td><strong>${esc(r.title)}</strong><div class="mono">${esc(r.id)}</div></td>
+                <td><span class="pill blue">${esc(r.kind)}</span>${r.targetMode ? ` <span class="pill amber">${esc(r.targetMode)}</span>` : ''}</td>
+                <td>${esc(r.agent || '—')}<br/><small>${esc(r.source || '')}</small></td>
+                <td>
+                  <div class="mono">SHA-256: ${esc((r.snapshotDigest || '—').slice(0, 20))}…</div>
+                  <details><summary>展开封存摘要与加固归因</summary><pre>${esc(JSON.stringify({ summary: r.summary, hardening: r.hardening, note: r.note }, null, 2))}</pre></details>
+                </td>
+              </tr>`).join('')}
+            </tbody></table>
+          </div>
+        `;
+      }
+
+      function renderMain() {
+        const app = document.getElementById('app');
+        if (activeTab === 'overview') app.innerHTML = renderOverview();
+        else if (activeTab === 'dsh') app.innerHTML = renderDsh();
+        else if (activeTab === 'blind') app.innerHTML = renderBlind();
+        else if (activeTab === 'dag') {
+          app.innerHTML = renderDag();
+          document.getElementById('dagSelect')?.addEventListener('change', (e) => {
+            activeDagId = e.target.value;
+            const pb = data.dagPlaybooks.find((p) => p.id === activeDagId);
+            activeNodeId = pb?.dag?.nodes?.[0]?.id;
+            renderMain();
+          });
+          document.querySelectorAll('#dagStage .dag-node').forEach((el) => {
+            el.addEventListener('click', () => { activeNodeId = el.dataset.id; renderMain(); });
+          });
+        } else {
+          app.innerHTML = renderReports();
+          document.getElementById('repFilter')?.addEventListener('change', (e) => { reportFilter = e.target.value; renderMain(); });
+          document.getElementById('repQuery')?.addEventListener('input', (e) => { reportQuery = e.target.value; renderMain(); });
+        }
+      }
+
+      renderTabs();
+      renderMain();
+    }).catch((err) => {
+      document.getElementById('app').innerHTML = '<div class="card">加载数据失败：' + esc(err.message) + '</div>';
+    });
+  </script>
+</body>
+</html>

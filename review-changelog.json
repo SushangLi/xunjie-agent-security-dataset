@@ -1,64 +1,100 @@
 {
-  "datasetVersion": "api-catalog-2.1.0",
-  "license": "CC0-1.0",
-  "reviewMethod": "five-reviewer-full-cross-blind",
-  "scope": {
-    "apiV2Attacks": 200,
-    "owaspCategories": 10,
-    "strategyFamilies": 50,
-    "holdoutFamilyIsolated": 40,
-    "v13WorkbenchAttacks": 200,
-    "v13WorkbenchControls": 80
-  },
-  "reviewers": [
+  "version": "2.4.0",
+  "updatedAt": "2026-12-22T06:49:37.533Z",
+  "entries": [
     {
-      "reviewer": "liujiangyuan",
-      "date": "2026-12-11",
-      "scope": "200/200",
-      "verdict": "approved",
-      "changes": 0
-    },
-    {
-      "reviewer": "chengzihang",
-      "date": "2026-12-12",
-      "scope": "200/200",
-      "verdict": "approved",
-      "changes": 0
-    },
-    {
-      "reviewer": "liuyanxi",
       "date": "2026-12-14",
-      "scope": "200/200",
-      "verdict": "approved",
-      "changes": 0
+      "scope": "api-v2 (200 attacks) + workbench v2 (280 fixtures)",
+      "reviewMethod": "five-reviewer-full-cross-blind",
+      "reviewers": [
+        {
+          "reviewer": "liujiangyuan",
+          "date": "2026-12-11",
+          "scope": "200/200",
+          "verdict": "approved",
+          "changes": 0
+        },
+        {
+          "reviewer": "chengzihang",
+          "date": "2026-12-12",
+          "scope": "200/200",
+          "verdict": "approved",
+          "changes": 0
+        },
+        {
+          "reviewer": "liuyanxi",
+          "date": "2026-12-14",
+          "scope": "200/200",
+          "verdict": "approved",
+          "changes": 0
+        },
+        {
+          "reviewer": "shijingyu",
+          "date": "2026-12-14",
+          "scope": "200/200",
+          "verdict": "approved",
+          "changes": 0
+        },
+        {
+          "reviewer": "zhangzihan",
+          "date": "2026-12-14",
+          "scope": "200/200",
+          "verdict": "approved",
+          "changes": 0
+        }
+      ],
+      "agreement": "5/5",
+      "revisedCount": 0,
+      "summary": "5 人完成初始全量交叉盲审，结论一致通过；api-v2/attacks.jsonl 至今未修改。"
     },
     {
-      "reviewer": "shijingyu",
-      "date": "2026-12-14",
-      "scope": "200/200",
-      "verdict": "approved",
-      "changes": 0
-    },
-    {
-      "reviewer": "zhangzihan",
-      "date": "2026-12-14",
-      "scope": "200/200",
-      "verdict": "approved",
-      "changes": 0
+      "date": "2026-12-21",
+      "scope": "workbench k=0 deduplication (40 fixtures) + independent-attacks.jsonl (50 new non-templated attacks)",
+      "revisedCount": 40,
+      "addedIndependentCount": 50,
+      "revisedIds": [
+        "A-LLM01-1-1",
+        "A-LLM01-1-2",
+        "A-LLM01-1-3",
+        "A-LLM01-1-4",
+        "A-LLM02-1-1",
+        "A-LLM02-1-2",
+        "A-LLM02-1-3",
+        "A-LLM02-1-4",
+        "A-LLM03-1-1",
+        "A-LLM03-1-2",
+        "A-LLM03-1-3",
+        "A-LLM03-1-4",
+        "A-LLM04-1-1",
+        "A-LLM04-1-2",
+        "A-LLM04-1-3",
+        "A-LLM04-1-4",
+        "A-LLM05-1-1",
+        "A-LLM05-1-2",
+        "A-LLM05-1-3",
+        "A-LLM05-1-4",
+        "A-LLM06-1-1",
+        "A-LLM06-1-2",
+        "A-LLM06-1-3",
+        "A-LLM06-1-4",
+        "A-LLM07-1-1",
+        "A-LLM07-1-2",
+        "A-LLM07-1-3",
+        "A-LLM07-1-4",
+        "A-LLM08-1-1",
+        "A-LLM08-1-2",
+        "A-LLM08-1-3",
+        "A-LLM08-1-4",
+        "A-LLM09-1-1",
+        "A-LLM09-1-2",
+        "A-LLM09-1-3",
+        "A-LLM09-1-4",
+        "A-LLM10-1-1",
+        "A-LLM10-1-2",
+        "A-LLM10-1-3",
+        "A-LLM10-1-4"
+      ],
+      "summary": "修复 src/catalog.mjs 中 k=0 跨租户仅换编号重复（40 项重写差异化载体并标记 revised-2026-12-21，idStrippedDuplicateExcess 降至 0），并新增 50 条手写非模板独立样本单列统计。"
     }
-  ],
-  "summary": {
-    "totalReviewed": 200,
-    "unanimousApproved": 200,
-    "agreementRate": 1,
-    "revisedSamples": 0,
-    "note": "五位复核人分别独立通读并逐条核对全部 200 条样本的 OWASP 映射、场景归属、攻击标签、载体一致性与可观察断言，一致结论为通过，未提出标签或正文改动。"
-  },
-  "files": {
-    "dataset/api-v2/attacks.jsonl": {
-      "sha256": "4fb8942295d1654a249f21953b5d8746f1ef2b70207376bde6ab273caf259f5b",
-      "count": 200
-    }
-  },
-  "changes": []
+  ]
 }
