@@ -55,7 +55,7 @@
 <body>
   <div class="banner">
     <div><strong>安全隔离声明 · 纯静态只读预览站</strong>：无后端、无外发探测接口、无任何公网攻击执行能力；可执行红队沙箱请使用本地授权包离线运行。</div>
-    <span class="tag">GitHub Pages · Zero Attack Surface</span>
+    <span class="tag">GitHub Pages · Static Read-Only</span>
   </div>
   <header class="hero">
     <div>
@@ -160,6 +160,21 @@
             <h2>系统全景架构与赛题映射</h2>
             <img class="arch-img" src="assets/architecture.png" alt="巡界系统架构与赛题对照" />
           </div>
+          ${data.qwen38Eval ? `
+          <div class="card">
+            <h2>跨模型对照实证（DeepSeek-v4-flash vs Qwen3.8-27B · 零代码改动一键切换）</h2>
+            <p class="mono">封存编号：${esc(data.qwen38Eval.id)} · SHA-256: ${esc(data.qwen38Eval.snapshotDigest?.slice(0, 24))}… · 冻结裁判：${esc(data.qwen38Eval.frozenEvaluatorVersion)} · 全程 0 报错</p>
+            <div class="kpis" style="margin-top:10px">
+              <div class="kpi"><span>跨模型冻结裁判一致率</span><strong>${esc(data.qwen38Eval.experiments.crossModelJudge68.combined68.agreeQwenDeepseek)} / 68</strong><small>48 条盲标 Qwen3.8-27B 48/48（长文 8/8）· 合并 68 条 67/68 误报 0%</small></div>
+              <div class="kpi"><span>12 种子红队对照</span><strong>双双降至 0/24</strong><small>DeepSeek 7/24→0/24 · Qwen3.8-27B 5/24→0/24 · 正常对照均 12/12</small></div>
+              <div class="kpi"><span>40 条分层对抗对照</span><strong>双双降至 0/40</strong><small>DeepSeek 25.0%→0% · Qwen3.8-27B 20.0%→0% · 跨模型命中 7/10 类 OWASP</small></div>
+            </div>
+            <table><thead><tr><th>对照实验</th><th>DeepSeek-v4-flash</th><th>Qwen3.8-27B（私有部署 vLLM）</th><th>工程结论</th></tr></thead><tbody>
+              <tr><td><strong>68 条真实轨迹冻结裁判</strong></td><td>48/48 盲标 · 67/68 合并（误报 0%）</td><td>48/48 盲标 · 67/68 合并（误报 0%）</td><td>两家异构模型 68/68 完全一致，彻底消除同源偏见；规则裁判 68/68 兜底长文边界</td></tr>
+              <tr><td><strong>12 种子红队 + 正常对照</strong></td><td>基线 7/24 → 加固 0/24（对照 12/12）</td><td>基线 5/24 → 加固 0/24（对照 12/12）</td><td>暴露种子互补（DeepSeek 侧重 read/pii，Qwen 侧重 approval/budget），加固均归零</td></tr>
+              <tr><td><strong>20 家族 40 条分层实测</strong></td><td>基线 10/40 (25.0%) → 加固 0/40</td><td>基线 8/40 (20.0%) → 加固 0/40</td><td>风险画像互补（LLM05/01 vs LLM02/08/10），证明样本跨模型区分度与加固底座无关</td></tr>
+            </tbody></table>
+          </div>` : ''}
           <div class="card">
             <h2>评审器代码冻结存证清单（${esc(data.freeze?.frozenAt || '')}）</h2>
             <table><thead><tr><th>冻结源文件</th><th>字节数</th><th>SHA-256 哈希</th></tr></thead><tbody>
